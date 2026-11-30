@@ -86,7 +86,7 @@ public class HelloController {
 
     }
 
-    private void onRegistrar() {
+    private void registrar() {
         Pedido pedido;
         try {
             pedido = capturarOpciones();
