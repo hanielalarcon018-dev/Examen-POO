@@ -55,53 +55,7 @@ public class PedidoBDImp implements PedidoBD{
     @Override
     public void insertar(Pedido pedido) throws PersistenciaException{
         String sql = "INSERT INTO pedido(nombrePlato,cantidadPorciones,tipoDieta,estado,numMesa," +
-                "zonaLocal,tipoEmpaque,minRetiro,envioKm,tipoPrioridad) VALUES(?,?,?,?,?,?,?,?,?,?,?)";
-        try (Connection conn = ConexionBD.getConnection();
-             PreparedStatement sentencia = conn.prepareStatement(sql)){
-            sentencia.setInt(1,1);
-            sentencia.setString(2,pedido.getNombrePlato());
-            sentencia.setInt(3,pedido.getCantidadPorciones());
-            sentencia.setString(4, pedido.getTipoDieta());
-            sentencia.setString(5, pedido.getEstado());
-            if (pedido instanceof PedidoSalón){
-                PedidoSalón pSAL = (PedidoSalón) pedido;
-                sentencia.setInt(1,2);
-                sentencia.setInt(6,pSAL.getNumMesa());
-                sentencia.setString(7,pSAL.getZonaLocal());
-                sentencia.setString(8,"");
-                sentencia.setInt(9,0);
-                sentencia.setInt(10,0);
-                sentencia.setString(11,"");
-            } else if (pedido instanceof PedidoLlevar){
-                PedidoLlevar pLLE = (PedidoLlevar) pedido;
-                sentencia.setInt(1,3);
-                sentencia.setInt(6,0);
-                sentencia.setString(7,"");
-                sentencia.setString(8,pLLE.getTipoEmpaque());
-                sentencia.setInt(9,pLLE.getMinRetiro());
-                sentencia.setInt(10,0);
-                sentencia.setString(11,"");
-            }else {
-                PedidoDomicilio pDOM = (PedidoDomicilio) pedido;
-                sentencia.setInt(1,4);
-                sentencia.setInt(6,0);
-                sentencia.setString(7,"");
-                sentencia.setString(8,"");
-                sentencia.setInt(9,0);
-                sentencia.setInt(10,pDOM.getEnvioKm());
-                sentencia.setString(11,pDOM.getTipoPrioridad());
-            }
-
-        } catch (Exception e) {
-            throw new PersistenciaException(e.getMessage());
-        }
-
-    }
-
-    @Override
-    public void actualizar(Pedido pedido) throws PersistenciaException{
-        String sql = "UPDATE INTO pedido(SEL nombrePlato=?,cantidadPorciones=?,tipoDieta=?,estado=?,numMesa=?," +
-                "zonaLocal=?,tipoEmpaque=?,minRetiro=?,envioKm=?,tipoPrioridad=?) WHERE codigo=?";
+                "zonaLocal,tipoEmpaque,minRetiro,envioKm,tipoPrioridad) VALUES(?,?,?,?,?,?,?,?,?,?)";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement sentencia = conn.prepareStatement(sql)){
             sentencia.setInt(1,1);
@@ -111,7 +65,6 @@ public class PedidoBDImp implements PedidoBD{
             sentencia.setString(4, pedido.getEstado());
             if (pedido instanceof PedidoSalón){
                 PedidoSalón pSAL = (PedidoSalón) pedido;
-                sentencia.setInt(1,2);
                 sentencia.setInt(5,pSAL.getNumMesa());
                 sentencia.setString(6,pSAL.getZonaLocal());
                 sentencia.setString(7,"");
@@ -120,7 +73,6 @@ public class PedidoBDImp implements PedidoBD{
                 sentencia.setString(10,"");
             } else if (pedido instanceof PedidoLlevar){
                 PedidoLlevar pLLE = (PedidoLlevar) pedido;
-                sentencia.setInt(1,3);
                 sentencia.setInt(5,0);
                 sentencia.setString(6,"");
                 sentencia.setString(7,pLLE.getTipoEmpaque());
@@ -129,7 +81,49 @@ public class PedidoBDImp implements PedidoBD{
                 sentencia.setString(10,"");
             }else {
                 PedidoDomicilio pDOM = (PedidoDomicilio) pedido;
-                sentencia.setInt(1,4);
+                sentencia.setInt(5,0);
+                sentencia.setString(6,"");
+                sentencia.setString(7,"");
+                sentencia.setInt(8,0);
+                sentencia.setInt(9,pDOM.getEnvioKm());
+                sentencia.setString(10,pDOM.getTipoPrioridad());
+            }
+            sentencia.executeUpdate();
+
+        } catch (Exception e) {
+            throw new PersistenciaException(e.getMessage());
+        }
+
+    }
+
+    @Override
+    public void actualizar(Pedido pedido) throws PersistenciaException{
+        String sql = "UPDATE pedido SEL nombrePlato=?,cantidadPorciones=?,tipoDieta=?,estado=?,numMesa=?," +
+                "zonaLocal=?,tipoEmpaque=?,minRetiro=?,envioKm=?,tipoPrioridad=? WHERE codigo=?";
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement sentencia = conn.prepareStatement(sql)){
+            sentencia.setString(1,pedido.getNombrePlato());
+            sentencia.setInt(2,pedido.getCantidadPorciones());
+            sentencia.setString(3, pedido.getTipoDieta());
+            sentencia.setString(4, pedido.getEstado());
+            if (pedido instanceof PedidoSalón){
+                PedidoSalón pSAL = (PedidoSalón) pedido;
+                sentencia.setInt(5,pSAL.getNumMesa());
+                sentencia.setString(6,pSAL.getZonaLocal());
+                sentencia.setString(7,"");
+                sentencia.setInt(8,0);
+                sentencia.setInt(9,0);
+                sentencia.setString(10,"");
+            } else if (pedido instanceof PedidoLlevar){
+                PedidoLlevar pLLE = (PedidoLlevar) pedido;
+                sentencia.setInt(5,0);
+                sentencia.setString(6,"");
+                sentencia.setString(7,pLLE.getTipoEmpaque());
+                sentencia.setInt(8,pLLE.getMinRetiro());
+                sentencia.setInt(9,0);
+                sentencia.setString(10,"");
+            }else {
+                PedidoDomicilio pDOM = (PedidoDomicilio) pedido;
                 sentencia.setInt(5,0);
                 sentencia.setString(6,"");
                 sentencia.setString(7,"");
@@ -138,7 +132,7 @@ public class PedidoBDImp implements PedidoBD{
                 sentencia.setString(10,pDOM.getTipoPrioridad());
             }
             sentencia.setString(11,pedido.getCodigo());
-            sentencia.execute();
+            sentencia.executeUpdate();
 
         } catch (Exception e) {
             throw new PersistenciaException(e.getMessage());
