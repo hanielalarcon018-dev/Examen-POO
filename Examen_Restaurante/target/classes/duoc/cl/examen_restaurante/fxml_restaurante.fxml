@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="529.0" prefWidth="670.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duoc.cl.examen_restaurante.controller.HelloController">
+   <children>
+      <TextField fx:id="txtNombrePlato" layoutX="173.0" layoutY="30.0" promptText="Nombre del Plato" />
+      <ComboBox fx:id="cmbTipoPedido" layoutX="22.0" layoutY="30.0" onAction="#actualizarCampos" prefWidth="150.0" promptText="Tipo de Pedido" />
+      <TextField fx:id="txtPrecioBase" layoutX="174.0" layoutY="61.0" promptText="Precio Base" />
+      <ComboBox fx:id="cmbTipoDieta" layoutX="23.0" layoutY="61.0" prefWidth="150.0" promptText="Tipo de Dieta" />
+      <TextField fx:id="txtPorciones" layoutX="174.0" layoutY="92.0" promptText="Porciones" />
+      <ComboBox fx:id="cmbTipoEstado" layoutX="23.0" layoutY="92.0" prefHeight="25.0" prefWidth="150.0" promptText="Estado" />
+      <VBox fx:id="panelADomicilio" layoutX="494.0" layoutY="31.0" prefHeight="86.0" prefWidth="150.0">
+         <children>
+            <Label text="A Domilio" />
+            <ComboBox fx:id="cmbTipoPrioridad" prefWidth="150.0" promptText="Tipo de Prioridad" />
+            <TextField fx:id="txtenvioKm" promptText="Distancia del Envio" />
+         </children>
+      </VBox>
+      <VBox fx:id="panelSalon" layoutX="494.0" layoutY="117.0" prefHeight="86.0" prefWidth="150.0">
+         <children>
+            <Label text="Para el Salon" />
+            <TextField fx:id="txtnumMesa" promptText="Numero de Mesa" />
+            <ComboBox fx:id="cmbTipoZonaLocal" prefWidth="150.0" promptText="Zona del Local" />
+         </children>
+      </VBox>
+      <VBox fx:id="panelLlevar" layoutX="335.0" layoutY="31.0" prefHeight="86.0" prefWidth="150.0">
+         <children>
+            <Label text="Para Llevar" />
+            <TextField fx:id="txtminRetiro" promptText="Minuto del Retiro" />
+            <ComboBox fx:id="cmbTipoEmpaque" prefWidth="150.0" promptText="Tipo Empaque" />
+         </children>
+      </VBox>
+      <TableView fx:id="tablaPedidos" layoutX="47.0" layoutY="224.0" prefHeight="249.0" prefWidth="552.0">
+        <columns>
+          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Pedido" />
+          <TableColumn fx:id="colNombrePlato" prefWidth="123.3333740234375" text="Nombre Plato" />
+            <TableColumn fx:id="colPorciones" prefWidth="70.66668701171875" text="Porciones" />
+            <TableColumn fx:id="colTiempo" prefWidth="91.99996948242188" text="Tiempo " />
+            <TableColumn fx:id="colEstado" prefWidth="95.0" text="Estado" />
+            <TableColumn fx:id="colCosto" prefWidth="95.0" text="Costo Total" />
+        </columns>
+      </TableView>
+      <Button layoutX="47.0" layoutY="191.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="78.0" text="Registrar" />
+      <Label fx:id="lblmensaje" layoutX="47.0" layoutY="473.0" />
+   </children>
+</Pane>
