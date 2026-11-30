@@ -6,6 +6,7 @@ import java.util.List;
 
 public abstract class Pedido {
 
+    private static int contXpedido = 1;
     private String codigo;
     private String nombrePlato;
     private int precioBase;
@@ -22,6 +23,10 @@ public abstract class Pedido {
         setTipoDieta(tipoDieta);
         setEstado(estado);
     }
+    public static String generar_codigo (String seleccion){
+        String cod_nuevo = seleccion+ " - "+contXpedido;
+        contXpedido++;
+        return cod_nuevo;
 
     public String getCodigo() {
         return codigo;
