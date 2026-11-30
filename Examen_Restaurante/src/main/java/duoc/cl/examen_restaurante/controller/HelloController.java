@@ -114,13 +114,14 @@ public class HelloController {
         if (tpEstado == null) {
             throw new IllegalArgumentException("Seleccione el Estado del pedido");
         }
-        if (PedidoSalón.getTipoPedidosPermitidos().equals("SAL(salon)")) {
-            return new PedidoSalón(tpPedido, nomPlanto, precioBs, cantidadPcnes, tpDieta, tpEstado,
+        String nuevo_cod = Pedido.generarcodigo(tpPedido);
+        if (tpPedido.equals("SAL(salon)")) {
+            return new PedidoSalón(nuevo_cod, nomPlanto, precioBs, cantidadPcnes, tpDieta, tpEstado,
                     leerEntero(txtnumMesa.getText(), "El numero de mesa debe ser un numero entero"), cmbTipoZonaLocal.getValue());
-        } else if (PedidoSalón.getTipoPedidosPermitidos().equals("Lle(llevar)")) {
-            return new PedidoLlevar(tpPedido, nomPlanto, precioBs, cantidadPcnes, tpDieta, tpEstado,leerEntero(txtenvioKm.getText(), "Los kilometros para el envio bede de ser un numero entero"),cmbTipoEmpaque.getValue());
+        } else if (tpPedido.equals("Lle(llevar)")) {
+            return new PedidoLlevar(nuevo_cod, nomPlanto, precioBs, cantidadPcnes, tpDieta, tpEstado,leerEntero(txtenvioKm.getText(), "Los kilometros para el envio bede de ser un numero entero"),cmbTipoEmpaque.getValue());
         }else {
-            return new PedidoDomicilio(tpPedido, nomPlanto, precioBs, cantidadPcnes, tpDieta, tpEstado,leerEntero(txtminRetiro.getText(), "Los minuto paar el retiro tiene deb ser un numero entero"),cmbTipoPrioridad.getValue());
+            return new PedidoDomicilio(nuevo_cod, nomPlanto, precioBs, cantidadPcnes, tpDieta, tpEstado,leerEntero(txtminRetiro.getText(), "Los minuto paar el retiro tiene deb ser un numero entero"),cmbTipoPrioridad.getValue());
         }
     }
 
