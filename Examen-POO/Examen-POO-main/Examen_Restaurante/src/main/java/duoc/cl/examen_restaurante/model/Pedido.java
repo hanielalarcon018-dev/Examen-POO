@@ -12,7 +12,7 @@ public abstract class Pedido {
     private String tipoDieta;
     private String estado;
     private String nombreCliente;
-    private int rut;
+    private String rut;
     private int telfono;
 
     public Pedido(String codigo, String nombrePlato, int precioBase, int cantidadPorciones, String tipoDieta, String estado, String nombreCliente, int rut, int telfono) {
@@ -126,10 +126,12 @@ public abstract class Pedido {
         return rut;
     }
 
-    public void setRut(int rut) {
-        if (rut>9){
-            throw new IllegalArgumentException("el rut no puede estar vacio y debe contener 9 codigo");
+    public void setRut(String rut) {
+        if (rut==null){
+            throw new IllegalArgumentException("el rut no puede estar vacio");
         }
+        String rutLimpio = rut.trim()
+        if(rutLimpio.)
         this.rut = rut;
     }
 
@@ -138,7 +140,7 @@ public abstract class Pedido {
     }
 
     public void setTelfono(int telfono) {
-        if (telfono>9){
+        if (telfono<10){
             throw new IllegalArgumentException("El telefono no puede estar vacio");
         }
         this.telfono = telfono;
