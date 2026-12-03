@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="529.0" prefWidth="695.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duoc.cl.examen_restaurante.controller.HelloController">
+   <children>
+      <TextField fx:id="txtNombrePlato" layoutX="173.0" layoutY="93.0" promptText="Nombre del Plato" />
+      <ComboBox fx:id="cmbTipoPedido" layoutX="23.0" layoutY="93.0" onAction="#actualizarCampos" prefWidth="150.0" promptText="Tipo de Pedido" />
+      <TextField fx:id="txtPrecioBase" layoutX="173.0" layoutY="130.0" promptText="Precio Base" />
+      <ComboBox fx:id="cmbTipoDieta" layoutX="23.0" layoutY="130.0" prefWidth="150.0" promptText="Tipo de Dieta" />
+      <TextField fx:id="txtPorciones" layoutX="173.0" layoutY="161.0" promptText="Porciones" />
+      <ComboBox fx:id="cmbTipoEstado" layoutX="23.0" layoutY="161.0" prefHeight="25.0" prefWidth="150.0" promptText="Estado" />
+      <VBox fx:id="panelADomicilio" layoutX="494.0" layoutY="82.0" prefHeight="71.0" prefWidth="150.0">
+         <children>
+            <Label text="A Domilio" />
+            <ComboBox fx:id="cmbTipoPrioridad" prefWidth="150.0" promptText="Tipo de Prioridad" />
+            <TextField fx:id="txtenvioKm" promptText="Distancia del Envio" />
+         </children>
+      </VBox>
+      <VBox fx:id="panelSalon" layoutX="494.0" layoutY="155.0" prefHeight="71.0" prefWidth="150.0">
+         <children>
+            <Label text="Para el Salon" />
+            <TextField fx:id="txtnumMesa" promptText="Numero de Mesa" />
+            <ComboBox fx:id="cmbTipoZonaLocal" prefWidth="150.0" promptText="Zona del Local" />
+         </children>
+      </VBox>
+      <VBox fx:id="panelLlevar" layoutX="335.0" layoutY="87.0" prefHeight="71.0" prefWidth="150.0">
+         <children>
+            <Label text="Para Llevar" />
+            <TextField fx:id="txtminRetiro" promptText="Minuto del Retiro" />
+            <ComboBox fx:id="cmbTipoEmpaque" prefWidth="150.0" promptText="Tipo Empaque" />
+         </children>
+      </VBox>
+      <TableView fx:id="tablaPedidos" layoutX="17.0" layoutY="241.0" prefHeight="249.0" prefWidth="653.0">
+        <columns>
+          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Pedido" />
+          <TableColumn fx:id="colNombrePlato" prefWidth="131.99999237060547" text="Nombre Plato" />
+            <TableColumn fx:id="colPorciones" prefWidth="63.33335876464844" text="Porciones" />
+            <TableColumn fx:id="colTiempo" prefWidth="57.0" text="Tiempo " />
+            <TableColumn fx:id="colEstado" prefWidth="111.6666259765625" text="Estado" />
+            <TableColumn fx:id="colCosto" prefWidth="89.99996948242188" text="Costo Total" />
+            <TableColumn fx:id="colNombre" prefWidth="120.6666259765625" text="Nombre Cliente" />
+        </columns>
+      </TableView>
+      <Button layoutX="14.0" layoutY="210.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="78.0" text="Registrar" />
+      <Label fx:id="lblmensaje" layoutX="18.0" layoutY="490.0" prefHeight="37.0" prefWidth="653.0" />
+      <Button fx:id="actualizar" layoutX="98.0" layoutY="210.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="78.0" text="Actualizar" />
+      <Button fx:id="eliminar" layoutX="185.0" layoutY="210.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="78.0" text="Eliminar" />
+      <Button fx:id="limpiarFormulario" layoutX="270.0" layoutY="210.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="78.0" text="Limpiar" />
+      <TextField fx:id="txtNombreCliente" layoutX="23.0" layoutY="38.0" promptText="Nombre Cliente" />
+      <TextField fx:id="txtRut" layoutX="174.0" layoutY="38.0" promptText="Rut " />
+      <TextField fx:id="txtTelefono" layoutX="325.0" layoutY="38.0" promptText="Telefono" />
+      <Label layoutX="23.0" layoutY="21.0" text="Datos del Cliente" />
+      <Label layoutX="24.0" layoutY="74.0" text="Datos de Pedido" />
+   </children>
+</Pane>
