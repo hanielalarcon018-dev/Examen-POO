@@ -189,15 +189,14 @@ public class HelloController {
 
         String codigo = (codigoExistente != null) ? codigoExistente : Pedido.generar_codigo(tpPedido);
         if (tpPedido.equals("SAL")) {
-            return new PedidoSalón(nbrNuevo, rut, telefono, codigo, nomPlato, precioBs, cantidadPcnes, tpDieta, tpEstado,
+            return new PedidoSalón(codigo, nomPlato, precioBs, cantidadPcnes, tpDieta, tpEstado, nbrNuevo, rut, telefono,
                     leerEntero(txtnumMesa.getText(), "El número de mesa debe ser un número entero."),
                     cmbTipoZonaLocal.getValue());
         } else if (tpPedido.equals("LLE")) {
-            return new PedidoLlevar(codigo, nomPlato, precioBs, cantidadPcnes, tpDieta, tpEstado,
-                    leerEntero(txtminRetiro.getText(), "Los minutos para el retiro deben ser un número entero."),
-                    cmbTipoEmpaque.getValue());
+            return new PedidoLlevar(codigo, nomPlato, precioBs, cantidadPcnes, tpDieta, tpEstado, nbrNuevo, rut, telefono,
+                    cmbTipoEmpaque.getValue(), leerEntero(txtminRetiro.getText(), "Los minutos para el retiro deben ser un número entero."));
         } else {
-            return new PedidoDomicilio(codigo, nomPlato, precioBs, cantidadPcnes, tpDieta, tpEstado,
+            return new PedidoDomicilio(codigo, nomPlato, precioBs, cantidadPcnes, tpDieta, tpEstado, nbrNuevo, rut, telefono,
                     leerEntero(txtenvioKm.getText(), "Los kilómetros para el envío deben ser un número entero."),
                     cmbTipoPrioridad.getValue());
         }
